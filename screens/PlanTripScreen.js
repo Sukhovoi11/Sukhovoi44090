@@ -13,7 +13,6 @@ import {
 import Constants from 'expo-constants';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import * as Notifications from 'expo-notifications';
 
 function useDateTime() {
   const [selectedDate, setSelectedDate] = useState(new Date());
@@ -55,8 +54,24 @@ function useDateTime() {
   };
 }
 
+
 const isExpoGo = Constants.executionEnvironment === 'storeClient';
 const notificationsAvailable = Platform.OS !== 'web' && !isExpoGo;
+
+function getNotificationsModule() {
+  if (!notificationsAvailable) {
+    return null;
+  }
+
+  try {
+    // Важно: загружаем модуль только в поддерживаемых средах,
+    // чтобы Expo Go SDK 53 не падал на инициализации remote push API.
+    return require('expo-notifications');
+  } catch (error) {
+    console.error('Nie można załadować expo-notifications:', error);
+    return null;
+  }
+}
 
 export default function PlanowaniePodrozyScreen() {
   const [location, setLocation] = useState('');
@@ -85,6 +100,11 @@ export default function PlanowaniePodrozyScreen() {
       return;
     }
 
+    const Notifications = getNotificationsModule();
+    if (!Notifications) {
+      return;
+    }
+
     try {
       const { status } = await Notifications.requestPermissionsAsync();
       if (status !== 'granted') {
@@ -97,6 +117,11 @@ export default function PlanowaniePodrozyScreen() {
 
   const scheduleNotification = async (plan) => {
     if (!notificationsAvailable) {
+      return null;
+    }
+
+    const Notifications = getNotificationsModule();
+    if (!Notifications) {
       return null;
     }
 
