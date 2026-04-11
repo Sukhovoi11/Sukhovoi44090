@@ -24,23 +24,15 @@
       "permissions": [
         "ACCESS_FINE_LOCATION",
         "ACCESS_COARSE_LOCATION",
-        "FOREGROUND_SERVICE",
-        "NOTIFICATIONS"
+        "FOREGROUND_SERVICE"
       ],
       "config": {
         "googleMaps": {
-          "apiKey": "AIzaSyBObjLCJHs4koxphtaHmthPfhf7X-06nPE"
+          "apiKey": "AIzaSyBprx4zvzlxsxacbHKygX57Fu0sv4Ut3iA"
         }
       }
     },
-    "plugins": [
-      [
-        "expo-notifications",
-        {
-          "sounds": ["default"]
-        }
-      ]
-    ],
+    "plugins": [],
     "web": {
       "favicon": "./assets/favicon.png"
     }

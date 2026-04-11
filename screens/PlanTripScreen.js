@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -8,12 +8,11 @@ import {
   Alert,
   FlatList,
   TouchableOpacity,
+  Platform,
 } from 'react-native';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import * as Notifications from 'expo-notifications';
 
-// Хук для управления датой и временем
 function useDateTime() {
   const [selectedDate, setSelectedDate] = useState(new Date());
   const [selectedTime, setSelectedTime] = useState(new Date());
@@ -73,37 +72,7 @@ export default function PlanowaniePodrozyScreen() {
 
   useEffect(() => {
     loadPlans();
-    requestPermissions();
   }, []);
-
-  const requestPermissions = async () => {
-    const { status } = await Notifications.requestPermissionsAsync();
-    if (status !== 'granted') {
-      Alert.alert('Brak uprawnień do powiadomień');
-    }
-  };
-
-  const scheduleNotification = async (plan) => {
-    try {
-      const trigger = {
-        type: 'timestamp',
-        timestamp: plan.date.getTime(),
-      };
-
-      const notificationId = await Notifications.scheduleNotificationAsync({
-        content: {
-          title: 'Planowana podróż',
-          body: `Czas na podróż do ${plan.location}!`,
-          sound: true,
-        },
-        trigger,
-      });
-      return notificationId;
-    } catch (error) {
-      console.error('Błąd powiadomienia:', error);
-      return null;
-    }
-  };
 
   const savePlans = async (plansToSave) => {
     try {
@@ -151,11 +120,6 @@ export default function PlanowaniePodrozyScreen() {
       date: finalDate,
     };
 
-    const notificationId = await scheduleNotification(newPlan);
-    if (notificationId) {
-      newPlan.notificationId = notificationId;
-    }
-
     const newPlans = [...plans, newPlan];
     setPlans(newPlans);
     await savePlans(newPlans);
@@ -164,11 +128,11 @@ export default function PlanowaniePodrozyScreen() {
     setSelectedDate(new Date());
     setSelectedTime(new Date());
 
-    Alert.alert('Sukces', 'Plan podróży dodany i powiadomienie ustawione.');
+    Alert.alert('Sukces', 'Plan podróży został dodany.');
   };
 
   const deletePlan = async (id) => {
-    const newPlans = plans.filter(plan => plan.id !== id);
+    const newPlans = plans.filter((plan) => plan.id !== id);
     setPlans(newPlans);
     await savePlans(newPlans);
     Alert.alert('Usunięto', 'Plan podróży został usunięty.');
@@ -184,14 +148,10 @@ export default function PlanowaniePodrozyScreen() {
         <TouchableOpacity
           style={styles.deleteButton}
           onPress={() =>
-            Alert.alert(
-              'Potwierdzenie',
-              'Czy na pewno chcesz usunąć ten plan?',
-              [
-                { text: 'Anuluj', style: 'cancel' },
-                { text: 'Usuń', style: 'destructive', onPress: () => deletePlan(item.id) },
-              ]
-            )
+            Alert.alert('Potwierdzenie', 'Czy na pewno chcesz usunąć ten plan?', [
+              { text: 'Anuluj', style: 'cancel' },
+              { text: 'Usuń', style: 'destructive', onPress: () => deletePlan(item.id) },
+            ])
           }
         >
           <Text style={styles.deleteButtonText}>Usuń</Text>
@@ -216,17 +176,15 @@ export default function PlanowaniePodrozyScreen() {
       </View>
 
       <Text style={styles.label}>
-        Wybrana data i godzina:{' '}
-        {`${selectedDate.toLocaleDateString()} ${selectedTime.toLocaleTimeString()}`}
+        Wybrana data i godzina: {`${selectedDate.toLocaleDateString()} ${selectedTime.toLocaleTimeString()}`}
       </Text>
 
       {showDatePicker && (
         <DateTimePicker
           value={selectedDate}
           mode="date"
-          display="default"
+          display={Platform.OS === 'ios' ? 'spinner' : 'default'}
           onChange={handleDateChange}
-          minimumDate={new Date()}
         />
       )}
 
@@ -234,24 +192,21 @@ export default function PlanowaniePodrozyScreen() {
         <DateTimePicker
           value={selectedTime}
           mode="time"
-          display="default"
+          is24Hour
+          display={Platform.OS === 'ios' ? 'spinner' : 'default'}
           onChange={handleTimeChange}
         />
       )}
 
       <Button title="Dodaj plan" onPress={addPlan} />
 
-      <Text style={[styles.label, { marginTop: 30 }]}>Twoje plany podróży:</Text>
-      {plans.length === 0 ? (
-        <Text>Brak planów.</Text>
-      ) : (
-        <FlatList
-          data={plans}
-          keyExtractor={(item) => item.id}
-          renderItem={renderPlanItem}
-          contentContainerStyle={{ paddingBottom: 30 }}
-        />
-      )}
+      <FlatList
+        data={plans}
+        keyExtractor={(item) => item.id}
+        renderItem={renderPlanItem}
+        ListEmptyComponent={<Text style={{ marginTop: 20 }}>Brak zaplanowanych podróży.</Text>}
+        contentContainerStyle={{ paddingBottom: 80 }}
+      />
     </View>
   );
 }
@@ -260,49 +215,48 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     padding: 20,
-    backgroundColor: '#fff',
+    backgroundColor: '#eceff3',
   },
   label: {
-    fontSize: 18,
-    marginBottom: 10,
-    marginTop: 20,
+    fontSize: 16,
+    marginBottom: 8,
+    marginTop: 12,
   },
   input: {
     borderWidth: 1,
-    borderColor: '#ccc',
+    borderColor: '#cbd5e1',
+    borderRadius: 8,
     padding: 10,
-    borderRadius: 6,
-    fontSize: 16,
+    marginBottom: 10,
   },
   buttonRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginVertical: 20,
+    marginBottom: 10,
   },
   planItem: {
     flexDirection: 'row',
+    alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#888',
+    borderColor: '#d1d5db',
     borderRadius: 8,
     padding: 12,
-    marginVertical: 6,
-    backgroundColor: '#f9f9f9',
-    alignItems: 'center',
+    marginTop: 10,
+    backgroundColor: '#f8fafc',
   },
   planLocation: {
-    fontWeight: 'bold',
     fontSize: 16,
-    marginBottom: 4,
+    fontWeight: 'bold',
   },
   deleteButton: {
     marginLeft: 10,
-    backgroundColor: '#d9534f',
+    backgroundColor: '#6b7280',
+    borderRadius: 6,
     paddingVertical: 6,
     paddingHorizontal: 12,
-    borderRadius: 6,
   },
   deleteButtonText: {
     color: '#fff',
-    fontWeight: '600',
+    fontWeight: 'bold',
   },
 });

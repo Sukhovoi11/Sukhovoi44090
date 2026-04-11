@@ -3,25 +3,24 @@ import { StyleSheet, Dimensions } from 'react-native';
 const { width } = Dimensions.get('window');
 const isLargeScreen = width > 768;
 
-const primaryColor = '#2c3e50';
-const secondaryColor = '#3498db';
-const accentColor = '#f39c12';
-const backgroundColor = 'rgba(83,223,244,0.84)';
-const textColorPrimary = '#222';
-const textColorSecondary = '#777';
-const borderColor = '#ddd';
-const shadowColor = '#000';
+const primaryColor = '#1f2937';
+const secondaryColor = '#4b5563';
+const accentColor = '#6b7280';
+const backgroundColor = '#eceff3';
+const textColorPrimary = '#111827';
+const textColorSecondary = '#6b7280';
+const borderColor = '#d1d5db';
 
 export const styles = StyleSheet.create({
   container: {
     flex: 1,
     paddingTop: isLargeScreen ? 60 : 40,
     paddingHorizontal: 25,
-    backgroundColor: backgroundColor,
+    backgroundColor,
   },
 
   headerContainer: {
-    backgroundColor: '#fff',
+    backgroundColor: '#f9fafb',
     paddingVertical: 18,
     paddingHorizontal: 25,
     borderBottomWidth: 1,
@@ -31,26 +30,23 @@ export const styles = StyleSheet.create({
   sectionHeader: {
     fontSize: isLargeScreen ? 24 : 20,
     fontWeight: 'bold',
-    backgroundColor: '#fff',
+    backgroundColor: '#f9fafb',
     padding: 15,
     marginTop: 20,
-    borderRadius: 8,
+    borderRadius: 10,
     color: primaryColor,
-    borderLeftWidth: 5,
+    borderLeftWidth: 4,
     borderLeftColor: accentColor,
   },
 
   item: {
     padding: 18,
-    backgroundColor: '#fff',
-    borderRadius: 12,
+    backgroundColor: '#ffffff',
+    borderRadius: 14,
     borderColor: borderColor,
     borderWidth: 1,
     marginVertical: 10,
-    shadowColor: shadowColor,
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 6,
+    boxShadow: '0px 4px 14px rgba(17, 24, 39, 0.08)',
     elevation: 2,
   },
 
@@ -83,7 +79,7 @@ export const styles = StyleSheet.create({
     flex: 1,
     padding: 35,
     justifyContent: 'center',
-    backgroundColor: 'rgba(0,0,0,0.3)',
+    backgroundColor: 'rgba(17, 24, 39, 0.35)',
     borderRadius: 12,
   },
 
@@ -95,36 +91,33 @@ export const styles = StyleSheet.create({
   },
 
   button: {
-    backgroundColor: secondaryColor,
+    backgroundColor: '#374151',
     paddingVertical: 16,
     paddingHorizontal: 30,
     borderRadius: 12,
     alignItems: 'center',
     minWidth: '48%',
     marginBottom: 12,
-    shadowColor: shadowColor,
-    shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 0.3,
-    shadowRadius: 6,
-    elevation: 6,
+    boxShadow: '0px 6px 16px rgba(17, 24, 39, 0.14)',
+    elevation: 4,
   },
 
   buttonText: {
-    color: '#fff',
-    fontSize: 18,
+    color: '#f9fafb',
+    fontSize: 17,
     fontWeight: '700',
-    letterSpacing: 0.8,
-    marginTop: 6,
+    letterSpacing: 0.4,
+    marginTop: 4,
   },
 
   input: {
-    borderColor: secondaryColor,
+    borderColor: borderColor,
     borderWidth: 1,
-    borderRadius: 8,
+    borderRadius: 10,
     paddingVertical: 14,
     paddingHorizontal: 18,
     fontSize: 16,
-    backgroundColor: '#fff',
+    backgroundColor: '#f9fafb',
     color: textColorPrimary,
     marginBottom: 15,
   },
@@ -133,19 +126,18 @@ export const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: backgroundColor,
+    backgroundColor,
     paddingHorizontal: 20,
   },
 
   authContainer: {
-    backgroundColor: '#fff',
+    backgroundColor: '#ffffff',
     padding: 30,
-    borderRadius: 12,
-    shadowColor: shadowColor,
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.15,
-    shadowRadius: 8,
-    elevation: 4,
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor,
+    boxShadow: '0px 10px 24px rgba(17, 24, 39, 0.1)',
+    elevation: 3,
   },
 
   authTitle: {
@@ -158,12 +150,12 @@ export const styles = StyleSheet.create({
 
   authInput: {
     borderWidth: 1,
-    borderColor: secondaryColor,
+    borderColor,
     paddingVertical: 14,
     paddingHorizontal: 18,
-    borderRadius: 8,
+    borderRadius: 10,
     marginBottom: 18,
-    backgroundColor: '#fff',
+    backgroundColor: '#f9fafb',
     fontSize: 16,
     color: textColorPrimary,
   },
@@ -171,20 +163,21 @@ export const styles = StyleSheet.create({
   authLink: {
     alignItems: 'center',
     marginTop: 20,
+    color: '#4b5563',
   },
 
   authLinkButton: {
-    backgroundColor: accentColor,
+    backgroundColor: '#6b7280',
     paddingVertical: 14,
     paddingHorizontal: 30,
-    borderRadius: 8,
+    borderRadius: 10,
     marginTop: 12,
     minWidth: 180,
     alignItems: 'center',
   },
 
   authLinkText: {
-    color: '#fff',
+    color: '#f9fafb',
     fontSize: 16,
     fontWeight: '700',
   },
@@ -204,7 +197,7 @@ export const styles = StyleSheet.create({
     borderRadius: 15,
     alignSelf: 'center',
     borderWidth: 1,
-    borderColor: borderColor,
+    borderColor,
   },
 
   detailsText: {
@@ -219,8 +212,8 @@ export const styles = StyleSheet.create({
     width: '100%',
     height: 200,
     marginBottom: 16,
-    borderRadius: 8,
-    backgroundColor: '#eee',
+    borderRadius: 10,
+    backgroundColor: '#e5e7eb',
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -231,6 +224,6 @@ export const styles = StyleSheet.create({
     borderRadius: 8,
     marginRight: 12,
     borderWidth: 1,
-    borderColor: borderColor,
+    borderColor,
   },
 });

@@ -145,9 +145,9 @@ export default function HitsScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#fff', padding: 10 },
+  container: { flex: 1, backgroundColor: '#eceff3', padding: 10 },
   card: {
-    backgroundColor: '#f0f0f0',
+    backgroundColor: '#f3f4f6',
     borderRadius: 10,
     marginVertical: 8,
     flexDirection: 'row',
@@ -158,7 +158,7 @@ const styles = StyleSheet.create({
     width: 60,
     height: 60,
     borderRadius: 30,
-    backgroundColor: '#e0e0e0',
+    backgroundColor: '#d1d5db',
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: 12,
@@ -167,11 +167,11 @@ const styles = StyleSheet.create({
   info: { flex: 1 },
   titleRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   name: { fontSize: 18, fontWeight: 'bold' },
-  country: { fontSize: 14, color: '#777' },
+  country: { fontSize: 14, color: '#6b7280' },
   modalOverlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.4)', justifyContent: 'center', padding: 20 },
-  modalContent: { backgroundColor: 'white', padding: 20, borderRadius: 12 },
+  modalContent: { backgroundColor: '#f9fafb', padding: 20, borderRadius: 12 },
   modalTitle: { fontSize: 24, fontWeight: 'bold', marginBottom: 6 },
-  modalCountry: { fontSize: 18, color: '#888', marginBottom: 10 },
+  modalCountry: { fontSize: 18, color: '#6b7280', marginBottom: 10 },
   modalDescription: { fontSize: 16, marginBottom: 20 },
   mapContainer: { height: 200, marginBottom: 20 },
   map: { flex: 1 },

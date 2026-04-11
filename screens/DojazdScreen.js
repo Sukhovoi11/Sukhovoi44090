@@ -17,7 +17,7 @@ const ASPECT_RATIO = width / height;
 const LATITUDE_DELTA = 0.0922;
 const LONGITUDE_DELTA = LATITUDE_DELTA * ASPECT_RATIO;
 
-const GOOGLE_MAPS_APIKEY = 'AIzaSyBObjLCJHs4koxphtaHmthPfhf7X-06nPE'; // Вставь свой ключ
+const GOOGLE_MAPS_APIKEY = 'AIzaSyBprx4zvzlxsxacbHKygX57Fu0sv4Ut3iA'; // Вставь свой ключ
 
 export default function DojazdScreen() {
   const [origin, setOrigin] = useState('');
@@ -174,7 +174,7 @@ export default function DojazdScreen() {
         {originCoords && <Marker coordinate={originCoords} title="Punkt A" />}
         {destinationCoords && <Marker coordinate={destinationCoords} title="Punkt B" />}
         {routeCoords.length > 0 && (
-          <Polyline coordinates={routeCoords} strokeWidth={4} strokeColor="blue" />
+          <Polyline coordinates={routeCoords} strokeWidth={4} strokeColor="#4b5563" />
         )}
       </MapView>
 
@@ -208,15 +208,15 @@ const styles = StyleSheet.create({
   container: { flex: 1 },
   inputsContainer: {
     padding: 15,
-    backgroundColor: '#f3f4f6',
+    backgroundColor: '#d1d5db',
     zIndex: 1,
   },
   input: {
-    backgroundColor: '#fff',
+    backgroundColor: '#f3f4f6',
     padding: 10,
     borderRadius: 10,
     marginBottom: 10,
-    borderColor: '#ddd',
+    borderColor: '#cbd5e1',
     borderWidth: 1,
   },
   distance: {
@@ -224,7 +224,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     fontSize: 16,
     color: '#111',
-    backgroundColor: '#f9fafb',
+    backgroundColor: '#f3f4f6',
     zIndex: 1,
   },
   map: { flex: 1 },
@@ -233,7 +233,7 @@ const styles = StyleSheet.create({
     bottom: 15,
     left: 10,
     right: 10,
-    backgroundColor: 'white',
+    backgroundColor: '#f9fafb',
     padding: 10,
     borderRadius: 12,
     elevation: 5,
@@ -250,11 +250,11 @@ const styles = StyleSheet.create({
   transportButton: {
     paddingVertical: 8,
     paddingHorizontal: 12,
-    backgroundColor: '#e5e7eb',
+    backgroundColor: '#d1d5db',
     borderRadius: 8,
   },
   activeTransportButton: {
-    backgroundColor: '#2563eb',
+    backgroundColor: '#4b5563',
   },
   transportText: {
     color: '#fff',

@@ -10,7 +10,7 @@ import {
 } from 'react-native';
 import MapView, { Marker } from 'react-native-maps';
 
-const GOOGLE_MAPS_APIKEY = 'AIzaSyBObjLCJHs4koxphtaHmthPfhf7X-06nPE'; // ← вставь свой API-ключ с включённым Geocoding API и Places API
+const GOOGLE_MAPS_APIKEY = 'AIzaSyBprx4zvzlxsxacbHKygX57Fu0sv4Ut3iA'; // ← вставь свой API-ключ с включённым Geocoding API и Places API
 
 export default function HotelsScreen() {
   const [address, setAddress] = useState('');
@@ -81,7 +81,7 @@ export default function HotelsScreen() {
 
       {loading && (
         <View style={styles.center}>
-          <ActivityIndicator size="large" color="#4f46e5" />
+          <ActivityIndicator size="large" color="#4b5563" />
           <Text>Szukanie hoteli...</Text>
         </View>
       )}
@@ -120,12 +120,12 @@ const styles = StyleSheet.create({
   },
   searchContainer: {
     padding: 10,
-    backgroundColor: '#fff',
+    backgroundColor: '#f3f4f6',
     zIndex: 1,
   },
   input: {
     borderWidth: 1,
-    borderColor: '#999',
+    borderColor: '#9ca3af',
     padding: 8,
     marginBottom: 8,
     borderRadius: 6,

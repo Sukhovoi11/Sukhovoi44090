@@ -1,20 +1,17 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, Dimensions } from 'react-native';
+import { Text, TouchableOpacity, StyleSheet, Dimensions } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 
 const { width } = Dimensions.get('window');
 
 export default function WelcomeScreen({ navigation }) {
   return (
-    <LinearGradient
-      colors={['#4facfe', '#00f2fe']}
-      style={styles.container}
-    >
+    <LinearGradient colors={['#1f2937', '#4b5563']} style={styles.container}>
       <Text style={styles.title}>Trip Planner</Text>
 
       <TouchableOpacity
         style={styles.button}
-        activeOpacity={0.8}
+        activeOpacity={0.85}
         onPress={() => navigation.navigate('Login')}
       >
         <Text style={styles.buttonText}>Click to Start</Text>
@@ -31,27 +28,22 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   title: {
-    fontSize: 48,
+    fontSize: 46,
     fontWeight: '900',
-    color: '#fff',
-    marginBottom: 60,
-    textShadowColor: 'rgba(0,0,0,0.25)',
-    textShadowOffset: { width: 0, height: 2 },
-    textShadowRadius: 6,
+    color: '#f9fafb',
+    marginBottom: 56,
+    letterSpacing: 1,
   },
   button: {
-    backgroundColor: '#fff',
-    width: width * 0.7,
+    backgroundColor: '#e5e7eb',
+    width: width * 0.72,
     paddingVertical: 16,
     borderRadius: 40,
-    elevation: 5, // тень для Android
-    shadowColor: '#000', // тень для iOS
-    shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 0.3,
-    shadowRadius: 5,
+    boxShadow: '0px 10px 22px rgba(0, 0, 0, 0.22)',
+    elevation: 5,
   },
   buttonText: {
-    color: '#4facfe',
+    color: '#111827',
     fontWeight: '700',
     fontSize: 20,
     textAlign: 'center',
