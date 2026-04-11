@@ -81,7 +81,7 @@ export default function HotelsScreen() {
 
       {loading && (
         <View style={styles.center}>
-          <ActivityIndicator size="large" color="#4f46e5" />
+          <ActivityIndicator size="large" color="#4b5563" />
           <Text>Szukanie hoteli...</Text>
         </View>
       )}
@@ -120,12 +120,12 @@ const styles = StyleSheet.create({
   },
   searchContainer: {
     padding: 10,
-    backgroundColor: '#fff',
+    backgroundColor: '#f3f4f6',
     zIndex: 1,
   },
   input: {
     borderWidth: 1,
-    borderColor: '#999',
+    borderColor: '#9ca3af',
     padding: 8,
     marginBottom: 8,
     borderRadius: 6,

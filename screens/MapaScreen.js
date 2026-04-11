@@ -86,7 +86,7 @@ export default function MapaScreen() {
   if (loading || !region) {
     return (
       <View style={styles.container}>
-        <ActivityIndicator size="large" color="#0000ff" />
+        <ActivityIndicator size="large" color="#4b5563" />
       </View>
     );
   }
@@ -109,7 +109,7 @@ export default function MapaScreen() {
             alignSelf: 'center',
             zIndex: 1,
           },
-          listView: { backgroundColor: 'white' },
+          listView: { backgroundColor: '#f9fafb' },
         }}
         debounce={400}
       />
@@ -129,7 +129,7 @@ export default function MapaScreen() {
           }}
           title="Twoje GEO"
           description="Jesteś tu"
-          pinColor="blue"
+          pinColor="#4b5563"
         />
 
         {places.map((place) => (

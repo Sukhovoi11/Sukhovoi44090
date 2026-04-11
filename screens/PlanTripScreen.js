@@ -306,11 +306,11 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     padding: 20,
-    backgroundColor: '#fff',
+    backgroundColor: '#eceff3',
   },
   infoText: {
     marginBottom: 12,
-    color: '#555',
+    color: '#4b5563',
     fontSize: 13,
   },
   label: {
@@ -320,7 +320,7 @@ const styles = StyleSheet.create({
   },
   input: {
     borderWidth: 1,
-    borderColor: '#ccc',
+    borderColor: '#cbd5e1',
     borderRadius: 8,
     padding: 10,
     marginBottom: 10,
@@ -334,11 +334,11 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: '#d1d5db',
     borderRadius: 8,
     padding: 12,
     marginTop: 10,
-    backgroundColor: '#f9f9f9',
+    backgroundColor: '#f8fafc',
   },
   planLocation: {
     fontSize: 16,
@@ -346,7 +346,7 @@ const styles = StyleSheet.create({
   },
   deleteButton: {
     marginLeft: 10,
-    backgroundColor: '#ff5252',
+    backgroundColor: '#6b7280',
     borderRadius: 6,
     paddingVertical: 6,
     paddingHorizontal: 12,
