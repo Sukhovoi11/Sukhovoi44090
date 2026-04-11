@@ -13,7 +13,7 @@ export default function MapaScreen() {
   const mapRef = useRef(null);
 
 
-  const GOOGLE_API_KEY = 'AIzaSyBObjLCJHs4koxphtaHmthPfhf7X-06nPE';
+  const GOOGLE_API_KEY = 'AIzaSyBprx4zvzlxsxacbHKygX57Fu0sv4Ut3iA';
 
   const fetchNearbyPlaces = async (latitude, longitude) => {
     const radius = 5000; // 5 км

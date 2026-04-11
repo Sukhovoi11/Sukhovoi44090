@@ -17,7 +17,7 @@ const ASPECT_RATIO = width / height;
 const LATITUDE_DELTA = 0.0922;
 const LONGITUDE_DELTA = LATITUDE_DELTA * ASPECT_RATIO;
 
-const GOOGLE_MAPS_APIKEY = 'AIzaSyBObjLCJHs4koxphtaHmthPfhf7X-06nPE'; // Вставь свой ключ
+const GOOGLE_MAPS_APIKEY = 'AIzaSyBprx4zvzlxsxacbHKygX57Fu0sv4Ut3iA'; // Вставь свой ключ
 
 export default function DojazdScreen() {
   const [origin, setOrigin] = useState('');

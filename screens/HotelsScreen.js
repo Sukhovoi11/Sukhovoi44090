@@ -10,7 +10,7 @@ import {
 } from 'react-native';
 import MapView, { Marker } from 'react-native-maps';
 
-const GOOGLE_MAPS_APIKEY = 'AIzaSyBObjLCJHs4koxphtaHmthPfhf7X-06nPE'; // ← вставь свой API-ключ с включённым Geocoding API и Places API
+const GOOGLE_MAPS_APIKEY = 'AIzaSyBprx4zvzlxsxacbHKygX57Fu0sv4Ut3iA'; // ← вставь свой API-ключ с включённым Geocoding API и Places API
 
 export default function HotelsScreen() {
   const [address, setAddress] = useState('');
