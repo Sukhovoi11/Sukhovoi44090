@@ -10,7 +10,6 @@ import {
   TouchableOpacity,
   Platform,
 } from 'react-native';
-import Constants from 'expo-constants';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
@@ -54,25 +53,6 @@ function useDateTime() {
   };
 }
 
-
-const isExpoGo = Constants.executionEnvironment === 'storeClient';
-const notificationsAvailable = Platform.OS !== 'web' && !isExpoGo;
-
-function getNotificationsModule() {
-  if (!notificationsAvailable) {
-    return null;
-  }
-
-  try {
-    // Важно: загружаем модуль только в поддерживаемых средах,
-    // чтобы Expo Go SDK 53 не падал на инициализации remote push API.
-    return require('expo-notifications');
-  } catch (error) {
-    console.error('Nie można załadować expo-notifications:', error);
-    return null;
-  }
-}
-
 export default function PlanowaniePodrozyScreen() {
   const [location, setLocation] = useState('');
   const [plans, setPlans] = useState([]);
@@ -92,59 +72,7 @@ export default function PlanowaniePodrozyScreen() {
 
   useEffect(() => {
     loadPlans();
-    requestPermissions();
   }, []);
-
-  const requestPermissions = async () => {
-    if (!notificationsAvailable) {
-      return;
-    }
-
-    const Notifications = getNotificationsModule();
-    if (!Notifications) {
-      return;
-    }
-
-    try {
-      const { status } = await Notifications.requestPermissionsAsync();
-      if (status !== 'granted') {
-        Alert.alert('Brak uprawnień do powiadomień');
-      }
-    } catch (error) {
-      console.error('Błąd uprawnień powiadomień:', error);
-    }
-  };
-
-  const scheduleNotification = async (plan) => {
-    if (!notificationsAvailable) {
-      return null;
-    }
-
-    const Notifications = getNotificationsModule();
-    if (!Notifications) {
-      return null;
-    }
-
-    try {
-      const trigger = {
-        type: 'timestamp',
-        timestamp: plan.date.getTime(),
-      };
-
-      const notificationId = await Notifications.scheduleNotificationAsync({
-        content: {
-          title: 'Planowana podróż',
-          body: `Czas na podróż do ${plan.location}!`,
-          sound: true,
-        },
-        trigger,
-      });
-      return notificationId;
-    } catch (error) {
-      console.error('Błąd powiadomienia:', error);
-      return null;
-    }
-  };
 
   const savePlans = async (plansToSave) => {
     try {
@@ -192,11 +120,6 @@ export default function PlanowaniePodrozyScreen() {
       date: finalDate,
     };
 
-    const notificationId = await scheduleNotification(newPlan);
-    if (notificationId) {
-      newPlan.notificationId = notificationId;
-    }
-
     const newPlans = [...plans, newPlan];
     setPlans(newPlans);
     await savePlans(newPlans);
@@ -205,15 +128,7 @@ export default function PlanowaniePodrozyScreen() {
     setSelectedDate(new Date());
     setSelectedTime(new Date());
 
-    if (notificationsAvailable) {
-      Alert.alert('Sukces', 'Plan podróży dodany i powiadomienie ustawione.');
-      return;
-    }
-
-    Alert.alert(
-      'Sukces',
-      'Plan podróży dodany. Powiadomienia działają tylko poza Expo Go i nie są wspierane na web.'
-    );
+    Alert.alert('Sukces', 'Plan podróży został dodany.');
   };
 
   const deletePlan = async (id) => {
@@ -247,12 +162,6 @@ export default function PlanowaniePodrozyScreen() {
 
   return (
     <View style={styles.container}>
-      {!notificationsAvailable && (
-        <Text style={styles.infoText}>
-          Уведомления отключены в Expo Go и в web. Для Android/iOS используйте development build.
-        </Text>
-      )}
-
       <Text style={styles.label}>Miejsce podróży:</Text>
       <TextInput
         style={styles.input}
@@ -307,11 +216,6 @@ const styles = StyleSheet.create({
     flex: 1,
     padding: 20,
     backgroundColor: '#eceff3',
-  },
-  infoText: {
-    marginBottom: 12,
-    color: '#4b5563',
-    fontSize: 13,
   },
   label: {
     fontSize: 16,

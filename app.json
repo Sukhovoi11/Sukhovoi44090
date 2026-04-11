@@ -24,8 +24,7 @@
       "permissions": [
         "ACCESS_FINE_LOCATION",
         "ACCESS_COARSE_LOCATION",
-        "FOREGROUND_SERVICE",
-        "NOTIFICATIONS"
+        "FOREGROUND_SERVICE"
       ],
       "config": {
         "googleMaps": {
@@ -33,14 +32,7 @@
         }
       }
     },
-    "plugins": [
-      [
-        "expo-notifications",
-        {
-          "sounds": ["default"]
-        }
-      ]
-    ],
+    "plugins": [],
     "web": {
       "favicon": "./assets/favicon.png"
     }
