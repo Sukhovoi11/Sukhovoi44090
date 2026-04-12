@@ -1,0 +1,49 @@
+{
+  "project_info": {
+    "project_number": "406552460399",
+    "firebase_url": "https://travels-2775f-default-rtdb.europe-west1.firebasedatabase.app",
+    "project_id": "travels-2775f",
+    "storage_bucket": "travels-2775f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:406552460399:android:c6d29e9c571e1cfa28219a",
+        "android_client_info": {
+          "package_name": "com.travels.travelsapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBprx4zvzlxsxacbHKygX57Fu0sv4Ut3iA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:406552460399:android:48cd1ff53b8037c328219a",
+        "android_client_info": {
+          "package_name": "com.weather.net"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBprx4zvzlxsxacbHKygX57Fu0sv4Ut3iA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
