@@ -8,9 +8,8 @@ import {
   Button,
   Keyboard,
 } from 'react-native';
-import MapView, { Marker } from 'react-native-maps';
-
-const GOOGLE_MAPS_APIKEY = 'AIzaSyBObjLCJHs4koxphtaHmthPfhf7X-06nPE'; // ← вставь свой API-ключ с включённым Geocoding API и Places API
+import MapView, { Marker, PROVIDER_GOOGLE } from 'react-native-maps';
+import { GOOGLE_MAPS_API_KEY, isGoogleMapsApiKeyConfigured } from '../config/googleMaps';
 
 export default function HotelsScreen() {
   const [address, setAddress] = useState('');
@@ -19,6 +18,11 @@ export default function HotelsScreen() {
   const [loading, setLoading] = useState(false);
 
   const getCoordinatesFromAddress = async () => {
+    if (!isGoogleMapsApiKeyConfigured()) {
+      alert('Brak skonfigurowanego klucza Google Maps API.');
+      return;
+    }
+
     try {
       setLoading(true);
       setHotels([]);
@@ -26,7 +30,7 @@ export default function HotelsScreen() {
 
       const url = `https://maps.googleapis.com/maps/api/geocode/json?address=${encodeURIComponent(
         address
-      )}&key=${GOOGLE_MAPS_APIKEY}`;
+      )}&key=${GOOGLE_MAPS_API_KEY}`;
       const response = await fetch(url);
       const data = await response.json();
 
@@ -51,14 +55,14 @@ export default function HotelsScreen() {
 
   const fetchHotels = async ({ latitude, longitude }) => {
     try {
-      const url = `https://maps.googleapis.com/maps/api/place/nearbysearch/json?location=${latitude},${longitude}&radius=2000&type=lodging&key=${GOOGLE_MAPS_APIKEY}`;
+      const url = `https://maps.googleapis.com/maps/api/place/nearbysearch/json?location=${latitude},${longitude}&radius=2000&type=lodging&key=${GOOGLE_MAPS_API_KEY}`;
       const response = await fetch(url);
       const data = await response.json();
 
       if (data.status === 'OK') {
         setHotels(data.results);
       } else {
-        console.warn('Places API error:', data.status);
+        console.warn('Places API error:', data.status, data.error_message);
       }
     } catch (error) {
       console.error('Ошибка при получении отелей:', error);
@@ -88,6 +92,7 @@ export default function HotelsScreen() {
 
       {coords && !loading && (
         <MapView
+          provider={PROVIDER_GOOGLE}
           style={styles.map}
           initialRegion={{
             latitude: coords.latitude,
