@@ -1,9 +1,20 @@
 import React, { useEffect, useState, useRef } from 'react';
-import { StyleSheet, View, ActivityIndicator, Dimensions } from 'react-native';
+import { StyleSheet, View, ActivityIndicator, Text } from 'react-native';
 import MapView, { Marker, PROVIDER_GOOGLE } from 'react-native-maps';
 import * as Location from 'expo-location';
 import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplete';
 import 'react-native-get-random-values';
+import appConfig from '../app.json';
+
+const GOOGLE_MAPS_API_KEY = appConfig.expo?.android?.config?.googleMaps?.apiKey
+  || appConfig.expo?.ios?.config?.googleMapsApiKey
+  || '';
+
+const isGoogleMapsApiKeyConfigured = () => (
+  typeof GOOGLE_MAPS_API_KEY === 'string'
+  && GOOGLE_MAPS_API_KEY.trim().length > 0
+  && !GOOGLE_MAPS_API_KEY.includes('YOUR_')
+);
 
 export default function MapaScreen() {
   const [region, setRegion] = useState(null);
@@ -13,13 +24,11 @@ export default function MapaScreen() {
   const mapRef = useRef(null);
 
 
-  const GOOGLE_API_KEY = 'AIzaSyBObjLCJHs4koxphtaHmthPfhf7X-06nPE';
-
   const fetchNearbyPlaces = async (latitude, longitude) => {
     const radius = 5000; // 5 км
     const type = 'tourist_attraction';
 
-    const url = `https://maps.googleapis.com/maps/api/place/nearbysearch/json?location=${latitude},${longitude}&radius=${radius}&type=${type}&key=${GOOGLE_API_KEY}`;
+    const url = `https://maps.googleapis.com/maps/api/place/nearbysearch/json?location=${latitude},${longitude}&radius=${radius}&type=${type}&key=${GOOGLE_MAPS_API_KEY}`;
 
     try {
       const response = await fetch(url);
@@ -27,7 +36,7 @@ export default function MapaScreen() {
       if (json.status === 'OK') {
         return json.results;
       } else {
-        console.warn('Google Places API error:', json.status);
+        console.warn('Google Places API error:', json.status, json.error_message);
         return [];
       }
     } catch (error) {
@@ -38,6 +47,12 @@ export default function MapaScreen() {
 
   useEffect(() => {
     (async () => {
+      if (!isGoogleMapsApiKeyConfigured()) {
+        console.warn('Google Maps API key is not configured.');
+        setLoading(false);
+        return;
+      }
+
       let { status } = await Location.requestForegroundPermissionsAsync();
       if (status !== 'granted') {
         console.log('Permission to access location was denied');
@@ -83,6 +98,14 @@ export default function MapaScreen() {
     fetchNearbyPlaces(newRegion.latitude, newRegion.longitude).then(setPlaces);
   };
 
+  if (!isGoogleMapsApiKeyConfigured()) {
+    return (
+      <View style={styles.centered}>
+        <Text style={styles.errorText}>Brak skonfigurowanego klucza Google Maps API.</Text>
+      </View>
+    );
+  }
+
   if (loading || !region) {
     return (
       <View style={styles.container}>
@@ -98,7 +121,7 @@ export default function MapaScreen() {
         fetchDetails={true}
         onPress={onPlaceSelected}
         query={{
-          key: GOOGLE_API_KEY,
+          key: GOOGLE_MAPS_API_KEY,
           language: 'pl',
         }}
         styles={{
@@ -155,5 +178,16 @@ const styles = StyleSheet.create({
   },
   map: {
     ...StyleSheet.absoluteFillObject,
+  },
+  centered: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 20,
+  },
+  errorText: {
+    color: '#b91c1c',
+    fontSize: 16,
+    textAlign: 'center',
   },
 });
