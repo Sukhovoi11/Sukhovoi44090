@@ -9,15 +9,21 @@ import {
   Dimensions,
   TouchableOpacity,
 } from 'react-native';
-import MapView, { Marker, Polyline } from 'react-native-maps';
+import MapView, { Marker, Polyline, PROVIDER_GOOGLE } from 'react-native-maps';
 import * as Location from 'expo-location';
+import { GOOGLE_MAPS_API_KEY, isGoogleMapsApiKeyConfigured } from '../config/googleMaps';
 
 const { width, height } = Dimensions.get('window');
 const ASPECT_RATIO = width / height;
 const LATITUDE_DELTA = 0.0922;
 const LONGITUDE_DELTA = LATITUDE_DELTA * ASPECT_RATIO;
 
-const GOOGLE_MAPS_APIKEY = 'AIzaSyBObjLCJHs4koxphtaHmthPfhf7X-06nPE'; // Вставь свой ключ
+const DEFAULT_REGION = {
+  latitude: 52.2297,
+  longitude: 21.0122,
+  latitudeDelta: LATITUDE_DELTA,
+  longitudeDelta: LONGITUDE_DELTA,
+};
 
 export default function DojazdScreen() {
   const [origin, setOrigin] = useState('');
@@ -26,7 +32,7 @@ export default function DojazdScreen() {
   const [destinationCoords, setDestinationCoords] = useState(null);
   const [routeCoords, setRouteCoords] = useState([]);
   const [distance, setDistance] = useState(null);
-  const [region, setRegion] = useState(null);
+  const [region, setRegion] = useState(DEFAULT_REGION);
   const [mode, setMode] = useState('driving');
 
   const mapRef = useRef(null);
@@ -76,7 +82,7 @@ export default function DojazdScreen() {
   const fetchRoute = async (originCoords, destinationCoords) => {
     const originStr = `${originCoords.latitude},${originCoords.longitude}`;
     const destinationStr = `${destinationCoords.latitude},${destinationCoords.longitude}`;
-    const url = `https://maps.googleapis.com/maps/api/directions/json?origin=${originStr}&destination=${destinationStr}&key=${GOOGLE_MAPS_APIKEY}&mode=${mode}`;
+    const url = `https://maps.googleapis.com/maps/api/directions/json?origin=${originStr}&destination=${destinationStr}&key=${GOOGLE_MAPS_API_KEY}&mode=${mode}`;
 
     try {
       const response = await fetch(url);
@@ -104,6 +110,11 @@ export default function DojazdScreen() {
   };
 
   const handlePlanTrip = async () => {
+    if (!isGoogleMapsApiKeyConfigured()) {
+      Alert.alert('Błąd API', 'Brak skonfigurowanego klucza Google Maps API.');
+      return;
+    }
+
     if (!origin || !destination) {
       Alert.alert('Błąd', 'Wprowadź lokalizacje A i B');
       return;
@@ -167,6 +178,7 @@ export default function DojazdScreen() {
 
       <MapView
         ref={mapRef}
+        provider={PROVIDER_GOOGLE}
         style={styles.map}
         region={region}
         onRegionChangeComplete={(r) => setRegion(r)}
